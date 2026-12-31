@@ -1,127 +1,473 @@
-#airbook{color-scheme:light;--base:#f6f4ed;--ink:#172e3a;--sub:#50616a;--rule:#18324627;--pill:#e8e7e0;--gold:#b74b09;--pop:#ffbe69;isolation:isolate;container-type:inline-size;background:var(--base);color:var(--ink);border-radius:14px;overflow:hidden;font:14px/1.55 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;touch-action:pan-y pinch-zoom}
-#airbook.dark{--base:#0e2335;--ink:#f6f3e9;--sub:#b9cdd9;--rule:#d6ebff44;--pill:#243c4d;--gold:#ffc077;color-scheme:dark}
-#airbook *{box-sizing:border-box}
-#airbook [hidden]{display:none!important}
-#airbook :is(button,select){background:none;border:0;font:inherit;color:inherit;border-radius:6px;padding:0;min-height:38px;letter-spacing:0;transition:background .18s,color .18s}
-#airbook button:hover,#airbook select:hover{background:var(--pill)}
-#airbook :is(button,select,a):focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-#airbook .top,#airbook .row,#airbook .bar,#airbook .nav,#airbook .name,#airbook .bottom{display:flex;align-items:center;gap:10px}
-#airbook .top,#airbook .bar,#airbook .bottom{justify-content:space-between}
-#airbook .top{padding:10px 3.4%;border-bottom:1px solid var(--rule)}
-#airbook .brand{letter-spacing:.23em;font-size:14px;font-weight:650;gap:9px}
-#airbook .logo{display:block;color:var(--gold);width:31px}
-#airbook .micro{font:11px/1.4 ui-monospace,monospace;letter-spacing:.1em;color:var(--sub);text-transform:uppercase}
-#airbook .top button{font-size:13px;padding:0 10px}
-#airbook .top .row{gap:2px}
-#airbook .stage,#airbook .planet{position:relative}
-#airbook canvas{display:block;width:100%;aspect-ratio:16/9;height:auto;touch-action:pan-y pinch-zoom;cursor:grab}
-#airbook canvas:active{cursor:grabbing}
-#airbook .mode{position:absolute;right:3%;top:3.2%;display:flex;align-items:center;padding:3px;background:var(--pill);border-radius:30px}
-#airbook .mode button{min-height:31px;padding:0 13px;border-radius:28px;font-size:12px}
-#airbook .mode button[aria-pressed="true"]{color:var(--base);background:var(--ink)}
-#airbook .num{position:absolute;top:6%;left:4%;pointer-events:none}
-#airbook .num:before{display:inline-block;content:"";width:6px;height:6px;background:var(--gold);border-radius:50%;margin:0 7px 1px 0}
-#airbook .bar{padding:1px 4% 16px;flex-wrap:wrap;gap:12px}
-#airbook .name{gap:16px}
-#airbook .code{font:550 clamp(38px,8cqw,68px)/1 Arial,sans-serif;letter-spacing:-.054em}
-#airbook .city{font-size:clamp(17px,3.3cqw,26px);line-height:1.35;font-weight:550;letter-spacing:.05em}
-#airbook .tiny{font-size:12px;color:var(--sub)}
-#airbook .primary{background:var(--ink);color:var(--base);font-weight:550;padding:9px 18px;border-radius:30px;font-size:13px}
-#airbook .primary:hover{background:var(--pop);color:#132e3e}
-#airbook .spin{border:1px solid var(--rule);border-radius:40px;padding:0 4px;gap:1px}
-#airbook .spin button,#airbook .nav button{min-width:38px;font-size:18px;border-radius:50%}
-#airbook .memo{margin:0 4%;padding:13px 0;display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--rule)}
-#airbook .memo span:first-child{color:var(--gold);font:500 12px/1.5 system-ui;letter-spacing:.11em;white-space:nowrap}
-#airbook .memo span:last-child{font:15px/1.7 "Songti SC","Noto Serif CJK SC",serif}
-#airbook .bottom{padding:6px 3.4%;background:var(--pill);flex-wrap:wrap;gap:6px}
-#airbook .nav button:hover{background:var(--base)}
-#airbook .nav{gap:2px}
-#airbook select{max-width:100%;font-size:13px;font-weight:550;padding:0 3px}
-#airbook option{color:var(--ink);background:var(--base)}
-#airbook a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-#airbook .body{padding:16px 4%;font-size:14px;line-height:1.7}
-#airbook .body h2{font-size:21px;line-height:1.45;color:var(--ink);font-weight:550;margin:4px 0 6px}
-#airbook .body p{margin:3px 0 14px}
-#airbook .drawings{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#airbook .drawing{min-width:0}
-#airbook .plate{border:1px solid var(--rule);border-radius:9px;overflow:hidden}
-#airbook .figure{margin:7px 0 4px;font-weight:600;font-size:14px}
-#airbook .legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px;color:var(--sub)}
-#airbook .legend b{color:var(--gold);font:600 12px Arial}
-#airbook .photo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;color:var(--ink);gap:4px 12px;min-height:44px;border-top:1px solid var(--rule);padding:6px 1px;text-decoration:none}
-#airbook .photo:hover span:first-child{text-decoration:underline}
-#airbook .atlas{background:#0e2335;position:relative}
-#airbook .marks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#airbook .pin{position:absolute;display:flex;gap:2px;align-items:center;white-space:nowrap;pointer-events:auto;background:#0e2335e8;color:#fff;border-radius:8px;transform:translateY(-50%);font-size:12px}
-#airbook .pinsvg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
-#airbook .pin button{padding:4px 7px;min-height:34px;color:#f7f3e8;display:flex;align-items:center;gap:5px}
-#airbook .pin button:hover{color:#ffbd68;background:#1f3d55}
-#airbook .pin b{font:600 13px/1.3 ui-monospace,monospace}
-#airbook .pin button + button{border-left:1px solid #ffffff44}
-#airbook .atlasbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:7px 4%}
-#airbook .atlasbar button{font-size:13px;padding:1px 10px}
-#airbook .atlasbar .active{color:var(--pop);background:var(--pill)}
-#airbook .sources{padding:10px 4% 13px;font-size:11px;line-height:1.7;color:var(--sub)}
-#airbook .close{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-#airbook .close button{color:var(--gold);padding:2px 6px}
-#airbook .indexlist{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 6px}
-#airbook .indexlist button{text-align:left;padding:9px;border:1px solid var(--rule);font-size:13px}
-#airbook .indexlist button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
-#airbook .indexlist b{font-size:16px;line-height:1.2;margin-right:7px}
-#airbook .indexlist svg{margin-bottom:6px}
-@container (max-width:560px){
- #airbook .drawings{grid-template-columns:1fr}
- #airbook .name{gap:9px}
- #airbook .top .brand{font-size:12px;letter-spacing:.15em}
- #airbook .top button{padding:0 7px}
- #airbook .bar{padding-top:6px;gap:10px}
- #airbook .mode{position:static;background:none;justify-content:center;margin:3px 0 7px}
- #airbook .num,#airbook .pin span,#airbook .bottom .micro{display:none}
- #airbook .pin button{padding:0 5px;min-height:27px}
- #airbook .pin b{font-size:11px}
- #airbook .code{font-size:38px}
- #airbook .bar .ctrl{width:100%;justify-content:space-between}
- #airbook .memo{gap:11px}
- #airbook .nav{margin-left:auto}
- #airbook .memo span:last-child{font-size:14px}
- #airbook .indexlist{grid-template-columns:repeat(2,1fr)}
- #airbook .atlasbar{gap:1px;padding:4px 1%}
+/* The whole viewport is the map. Text and controls are independent of the
+   drawing buffers so small screens keep full-size, sharp touch targets. */
+.atlas, .planet, .planet canvas, .planet::after, .marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-@media (pointer:coarse){#airbook :is(.top,.nav,.spin,.ctrl,.mode,.atlasbar,.pin) button{min-height:44px;min-width:44px}}
-#airbook .folios{display:flex;align-items:center;gap:5px;color:var(--ink)}
-#airbook .folios button{min-width:44px;min-height:44px;font-size:19px;line-height:1;text-align:center;color:inherit}
-#airbook .folios .fit{font-size:13px;color:var(--sub);min-width:68px;margin-left:3px}
-#airbook .folios code{font:12px/1 ui-monospace,monospace;padding:0;background:transparent;color:var(--ink);letter-spacing:.07em;white-space:nowrap}
-#airbook .folio{position:relative;overflow:hidden;background:var(--pill);margin:0 -4.347826%;user-select:none;touch-action:pan-y pinch-zoom}
-#airbook .folio img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%;pointer-events:none}
-#airbook #ae-wing{object-position:50% 23%}
-#airbook .folio.full #ae-wing{aspect-ratio:auto;height:auto;max-height:890px;object-fit:contain;object-position:center}
-#airbook .steps{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(12px,3cqw,24px);margin:11px 0 -6px;color:var(--sub);font-size:13px}
-#airbook .steps :is(button,a){display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
-#airbook .steps button{color:var(--gold);font-weight:550}
-#airbook .steps a{text-decoration-color:var(--rule);text-underline-offset:5px}
-#airbook .steps a:hover{text-decoration-color:currentColor}
-#airbook .folio .print{position:absolute;inset:auto 0 0;padding:12% 4.2% 4%;color:#fff;background:linear-gradient(transparent,rgba(8,23,42,.57) 54%,rgba(5,19,36,.85))}
-#airbook .folio .running{display:flex;align-items:center;gap:12px;font:500 11px/1.4 ui-monospace,monospace;letter-spacing:.19em}
-#airbook .folio .running:before{content:"";width:30px;height:2px;background:#ffc37d}
-#airbook .folio h2{font:500 clamp(27px,5.6cqw,52px)/1.25 "Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;color:inherit;letter-spacing:.075em;margin:7px 0 0}
-#airbook #ae-feature{margin:8px 0 21px;border-bottom:1px solid var(--rule);padding:0 0 18px}
-#airbook .ctscopy{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center;margin-top:16px}
-#airbook .ctscopy p{font:clamp(15px,2.4cqw,18px)/1.75 "Songti SC","Noto Serif CJK SC",serif;color:var(--ink);text-wrap:pretty;margin:0}
-#airbook .ctscopy .tiny{line-height:1.85;text-align:right}
-#airbook .ctscopy a{display:inline-block}
-#airbook .folio.full .print{position:static;background:var(--base);color:var(--ink);padding:14px 4% 0}
-#airbook .folio.full .running:before{background:var(--gold)}
-#airbook .folio.full h2{font-size:23px}
-@container (max-width:610px){
- #airbook .ctscopy{grid-template-columns:1fr;gap:9px;margin-top:13px}
- #airbook .ctscopy .tiny{text-align:left}
- #airbook .close .folios{order:3;width:100%;border-top:1px solid var(--rule);gap:8px}
- #airbook .close .fit{margin-left:auto;text-align:right}
- #airbook .folio img{aspect-ratio:4/3}
- #airbook .folio .print{padding:19% 4.2% 5.5%}
- #airbook .folio .running{font-size:11px;letter-spacing:.12em}
- #airbook .folio h2{margin-top:4px}
- #airbook #ae-feature{margin-top:0}
+.atlas { overflow: hidden; color: white; background: #071524 }
+.planet { background: #061321 url("../docs/earth.png") center / cover no-repeat; isolation: isolate; user-select: none; -webkit-user-select: none }
+@media (orientation: portrait) {
+  .planet { background-image: url("../assets/earth-portrait.png") }
 }
-@media(prefers-reduced-motion:no-preference){#airbook .folio img:not([hidden]){animation:aephoto .38s ease-out}@keyframes aephoto{from{opacity:.68}to{opacity:1}}}
+.planet canvas { display: block; pointer-events: none }
+#airbook #ae-earth { z-index: 1; pointer-events: auto; cursor: grab; touch-action: pan-y pinch-zoom }
+#airbook #ae-earth:active, #ae-c:active { cursor: grabbing }
+#ae-traces { z-index: 2 }
+.planet::after {
+  content: "";
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #020a13b8 0%, transparent 21%, transparent 70%, #030c16da 99%),
+    radial-gradient(ellipse at center, transparent 53%, #02091042);
+}
+.marks { z-index: 4; pointer-events: none }
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: grid;
+  color: #fff;
+  background: #0c171ff2;
+  border: 1px solid #bcd0dd63;
+  border-radius: 3px;
+  box-shadow: 0 4px 14px #01090e54;
+  will-change: transform;
+}
+.pin:focus-within, .pin:hover { border-color: var(--yellow); z-index: 5 }
+.pin button {
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  min-height: 44px;
+  border-radius: 1px;
+  text-align: left;
+  gap: 11px;
+  padding-right: 12px;
+  line-height: 1;
+}
+.pin button + button { border-top: 1px solid #91a5b052 }
+.pin b {
+  display: grid;
+  place-content: center;
+  align-self: stretch;
+  font: 700 21px/1 var(--sign);
+  letter-spacing: .035em;
+  background: var(--yellow);
+  color: var(--carbon);
+}
+.pin span { font-size: 15px; font-weight: 600; letter-spacing: .03em }
+.pin time { min-width: 2.45em; font: 600 16px/1 var(--sign); font-variant-numeric: tabular-nums; color: #c6d6df }
+.pin button:is(:hover, :focus-visible) { background: var(--yellow); color: var(--carbon) }
+.pin button:is(:hover, :focus-visible) time { color: inherit }
+.pin button:focus-visible { outline: 3px solid white; outline-offset: 2px }
+.atlas-foot {
+  position: absolute;
+  z-index: 5;
+  inset: auto 0 0;
+  pointer-events: none;
+  padding: 12px max(var(--gap), env(safe-area-inset-right)) max(17px, env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left));
+}
+.atlas-foot :is(button, a) { pointer-events: auto }
+.atlasbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+.regions { display: flex; gap: 2px }
+.regions button, .motion {
+  color: white;
+  background: #111d26e8;
+  padding: 0 18px;
+  border-radius: 2px;
+  min-height: 52px;
+  font-size: 15px;
+  box-shadow: inset 0 0 0 1px #c0d2de40;
+}
+.regions button {
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  min-width: 96px;
+  line-height: 1;
+}
+.regions span {
+  font: 600 12px/1 var(--sign);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  color: #bfccd3;
+}
+.regions button[aria-pressed="true"], .regions button:hover, .motion:hover {
+  background: var(--yellow);
+  color: var(--carbon);
+}
+.regions button:is(:hover, [aria-pressed="true"]) span { color: var(--carbon) }
+.instruction { display: flex; gap: 10px; align-items: center; font-size: 14px; color: #e4edf4; letter-spacing: .04em }
+.instruction .icon, .motion .icon { color: var(--yellow) }
+.motion:hover .icon { color: var(--carbon) }
+.motion[data-spinning="true"] .icon-play, .motion:not([data-spinning="true"]) .icon-pause { display: none }
+.attribution {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 11px;
+  color: #b0bfc9;
+  letter-spacing: .03em;
+}
+.attribution a { text-decoration: none; font: 600 13px/1.35 var(--sign) }
+.attribution a:hover { color: var(--yellow) }
+@media (max-width: 900px) {
+  .atlasbar { gap: 14px }
+  .regions button { min-width: 75px; padding-inline: 14px }
+  .instruction { font-size: 13px }
+  .pin button { grid-template-columns: 48px 1fr auto; gap: 8px; padding-right: 9px }
+  .pin span { font-size: 14px }
+  .pin b { font-size: 18px }
+  .pin time { font-size: 14px }
+}
+@media (max-width: 740px) {
+  .atlasbar { grid-template-columns: 1fr auto; row-gap: 13px }
+  .instruction { grid-row: 1; grid-column: 1 / -1; justify-content: center }
+  .regions button { padding-inline: 11px; min-width: 64px }
+  .motion { padding-inline: 12px; gap: 6px }
+  .attribution { margin-top: 14px }
+}
+@media (max-width: 600px) {
+  .pin button { grid-template-columns: 42px 1fr; grid-template-rows: 1fr 1fr; gap: 2px 6px; padding-right: 6px }
+  .pin b { grid-area: 1 / 1 / 3; font-size: 17px }
+  .pin span { font-size: 13px; line-height: 1.1; align-self: end }
+  .pin .prefix { display: none }
+  .pin time { min-width: 2.2em; align-self: start; font-size: 13px }
+  .regions { flex: auto }
+  .regions button { min-width: 0; padding-inline: 10px; font-size: 14px }
+  .regions span { font-size: 11px; letter-spacing: .01em }
+  .motion { min-height: 52px; font-size: 14px }
+  .attribution { font-size: 10px }
+}
+@media (max-width: 420px) {
+  .regions button { padding-inline: 8px }
+  .motion { min-width: 48px; padding: 0 9px }
+  .motion span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .atlasbar { column-gap: 7px }
+  .regions button { flex: 1 }
+  .regions button:last-child { flex: 1.55 }
+}
+@media (max-height: 525px) {
+  .instruction, .attribution span, .pin time, .regions span { display: none }
+  .atlasbar { display: flex; justify-content: space-between; gap: 4px }
+  .regions button, .motion { min-height: 42px; min-width: 54px; padding: 0 12px; font-size: 14px }
+  .regions button { align-items: center }
+  .pin button { grid-template-columns: 43px 1fr; grid-template-rows: auto; min-height: 38px; gap: 7px; padding-right: 7px }
+  .pin span { font-size: 13px }
+  .pin b { grid-area: auto; font-size: 17px }
+  .pin span { align-self: center }
+  .atlas-foot { padding-block: 4px max(5px, env(safe-area-inset-bottom)) }
+  .attribution { position: absolute; bottom: 15px; right: 35%; margin: 0 }
+}
+@media (max-height: 525px) and (max-width: 620px) {
+  .attribution { display: none }
+}
+@media (max-height: 415px), (max-width: 355px) {
+  .pin { display: flex }
+  .pin span, .pin time { display: none }
+  .pin b { grid-area: auto }
+  .pin button { display: grid; grid-template-columns: 1fr; grid-template-rows: auto; padding: 0; min-width: 44px; min-height: 41px }
+  .pin button + button { border-top: none; border-left: 1px solid var(--carbon) }
+}
+
+/* Terminal model and its gate sign */
+.stage {
+  position: relative;
+  max-width: var(--max);
+  margin: auto;
+  background: #f3f5f3;
+  isolation: isolate;
+}
+.dark .stage { background: #0e2432 }
+#airbook.dark[data-view="model"] { --base: #0e2432 }
+.stage-head {
+  position: absolute;
+  inset: 18px var(--gap) auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.stage-head .micro { color: var(--sub) }
+.mode, .spin {
+  pointer-events: auto;
+  display: flex;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 4px;
+}
+.mode button, .spin button { color: var(--sub); min-height: 39px; gap: 7px; font-size: 14px }
+.mode button { padding-inline: 13px }
+.mode button[aria-pressed="true"] { color: white; background: var(--carbon) }
+.dark .mode button[aria-pressed="true"] { color: var(--carbon); background: var(--yellow) }
+.mode button:not([aria-pressed="true"]):hover, .spin button:hover, .nav button:hover, .close button:hover,
+.index-heading button:hover, .steps button:hover { background: var(--yellow); color: var(--carbon) }
+#airbook #ae-c {
+  display: block;
+  width: min(100%, 1090px, max(630px, 104vh));
+  width: min(100%, 1090px, max(630px, 104dvh));
+  margin: auto;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+}
+#airbook #ae-c:active { cursor: grabbing }
+.spin { position: absolute; right: var(--gap); bottom: 17px }
+.spin button, .nav button { min-width: 44px }
+#ae-r .icon { transform: scaleX(-1) }
+.bar, .name, .local, .memo, .memo > span, .bottom, .nav, .close, .folios, .index-heading, .scale, .scale label {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  --focus: white;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  background: var(--carbon);
+  color: white;
+  border-block: 1px solid #2b3d48;
+}
+.name { gap: clamp(18px, 2.8vw, 40px); min-width: 0 }
+.code {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-width: clamp(125px, 15vw, 185px);
+  min-height: 110px;
+  color: var(--carbon);
+  background: var(--yellow);
+  font: 700 clamp(50px, 6.2vw, 80px)/1 var(--sign);
+}
+#ae-city { font-size: clamp(22px, 2.4vw, 32px); font-weight: 600; line-height: 1.3; letter-spacing: .02em }
+#ae-sub { color: #c4d1da; font: 600 clamp(16px, 1.5vw, 21px)/1.3 var(--sign); letter-spacing: .03em; margin-top: 3px }
+.local {
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding-inline: clamp(24px, 3.4vw, 54px);
+  color: #c5d2db;
+  font-size: 12px;
+}
+.local time { color: white; font: 600 30px/1.15 var(--sign); font-variant-numeric: tabular-nums }
+#ae-open {
+  color: var(--yellow);
+  padding: 0 clamp(22px, 3vw, 44px);
+  border-left: 1px solid #47535f;
+  border-radius: 0;
+  gap: 20px;
+  font-size: clamp(16px, 1.65vw, 20px);
+}
+#ae-open:hover { color: var(--carbon); background: var(--yellow) }
+#ae-open:focus-visible { outline-offset: -6px }
+.memo { gap: 22px; padding-block: 23px; align-items: baseline }
+.memo > span { gap: 8px; flex: none; color: var(--sub); font-size: 14px; font-weight: 600 }
+.memo p { font-size: 17px; letter-spacing: .015em; line-height: 1.7 }
+.bottom { gap: 14px; justify-content: space-between; padding-block: 13px; border-block: 1px solid var(--line) }
+.bottom select { max-width: 60%; font: 600 17px/1.4 var(--sign); min-height: 44px; padding: 0 8px }
+.bottom option { color: var(--ink); background: var(--base) }
+.nav { gap: 9px }
+.nav .micro { font-size: 16px; color: var(--sub); letter-spacing: .055em }
+.sources { padding-block: 16px 0; font-size: 12px }
+@media (min-width: 1181px) {
+  .bar { width: min(100% - 2 * var(--gap), var(--max)); border-radius: 4px; overflow: hidden }
+}
+@media (max-width: 940px), (max-height: 700px) {
+  .stage-head { position: relative; inset: auto; padding: 15px var(--gap) 0 }
+  .spin { bottom: 12px }
+  .code { min-height: 96px }
+  .mode button, .spin button { min-height: 42px }
+  .name { padding-right: 12px }
+  .local { display: none }
+  .bar { grid-template-columns: 1fr auto }
+}
+@media (max-width: 740px) {
+  .stage-head .micro { font-size: 13px; letter-spacing: .06em; overflow-wrap: anywhere }
+  .mode button { padding: 0 9px; gap: 4px }
+  .mode { flex: none }
+  .spin { position: relative; width: fit-content; margin: 0 auto 14px; right: auto; bottom: auto }
+  .spin button { min-width: 56px }
+  .bar { grid-template-columns: 1fr auto }
+  .code { min-height: 86px; min-width: 99px; font-size: 45px }
+  .name { gap: 14px }
+  #ae-city { font-size: 20px; line-height: 1.25 }
+  #ae-sub { font-size: 15px }
+  .memo { display: grid; padding-block: 18px; gap: 6px }
+  .memo p { font-size: 16px }
+  #ae-open { font-size: 15px; gap: 6px; padding: 0 14px; min-height: 50px }
+}
+@media (max-width: 570px) {
+  .bar .local { display: flex; padding-inline: 0 var(--gap) }
+  .local time { font-size: 24px }
+  .bar .local span { font-size: 11px }
+  .name { padding-right: 3px }
+  .name > :last-child { padding-block: 12px }
+  .code { min-width: 86px; font-size: 39px }
+  #ae-city { font-size: 18px }
+  #ae-sub { font-size: 14px; overflow-wrap: anywhere }
+  #ae-open { grid-column: 1 / -1; border-top: 1px solid #45525d; border-left: 0; justify-content: space-between; padding-inline: var(--gap) }
+  .nav { gap: 0 }
+  .nav .micro { font-size: 14px }
+  .bottom { padding-block: 6px; gap: 2px }
+  .bottom select { max-width: 52%; font-size: 15px; padding-left: 0 }
+}
+@media (max-width: 360px) {
+  .mode .icon, .bar .local, .nav .micro { display: none }
+  .bar { grid-template-columns: 1fr }
+  .bottom select { max-width: 65% }
+}
+
+/* Directory and photo journal */
+.body { padding-top: clamp(18px, 3.5vw, 48px); padding-bottom: 30px }
+.index-heading, .scale, .close { justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.index-heading h2 { margin-bottom: 0 }
+.index-heading button, .close button, .steps button { font-size: 14px; padding: 0 10px }
+.scale { margin-block: 14px; font-size: 14px; color: var(--sub) }
+.scale label { min-height: 44px; gap: 8px; color: var(--ink); font-weight: 600 }
+.scale input { width: 18px; height: 18px; margin: 0; accent-color: var(--carbon) }
+.indexlist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
+.indexlist button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-content: stretch;
+  gap: 0;
+  background: white;
+  border: 1px solid var(--line);
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  text-align: left;
+  color: #325366;
+  white-space: normal;
+}
+.indexlist svg { display: block; width: 100%; height: auto; padding: 6% }
+.ticket { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 13px; color: white; background: var(--carbon); font-size: 16px }
+.ticket b { background: var(--yellow); color: var(--carbon); padding: 10px; min-width: 72px; font: 700 25px/1.2 var(--sign); text-align: center }
+.ticket i { font: 500 23px var(--sans); margin-right: 14px; color: var(--yellow) }
+.indexlist button:is(:hover, :focus-visible) .ticket { background: var(--yellow); color: var(--carbon) }
+.indexlist button:is(:hover, :focus-visible) .ticket i { color: inherit }
+.indexlist button:hover { color: var(--carbon); border-color: var(--carbon) }
+
+#ae-album { padding-top: 16px }
+.close { gap: 8px; margin-bottom: 14px }
+.close .micro { font-family: var(--sign); color: var(--sub); letter-spacing: .07em }
+.folios { gap: 5px }
+.folios button { min-width: 44px }
+.folios code { font: 600 17px/1 var(--sign); font-variant-numeric: tabular-nums }
+.folios .fit { font-size: 14px; color: var(--sub); margin-left: 10px }
+.folios .fit[aria-pressed="true"] { background: var(--yellow); color: var(--carbon) }
+.folio {
+  position: relative;
+  background: var(--carbon);
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.folio img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: 50% 23%; pointer-events: none }
+.folio.full img { aspect-ratio: auto; max-height: 84vh; object-fit: contain; object-position: center }
+.folio .print {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 13% 5% 4%;
+  color: white;
+  background: linear-gradient(transparent, #07131ed9);
+}
+.folio .running { display: flex; align-items: center; gap: 13px; font: 600 15px/1.3 var(--sign); color: var(--yellow); letter-spacing: .115em }
+.folio .running::before { content: ""; width: 28px; height: 4px; background: currentColor }
+.folio h2 { font-weight: 600; font-size: clamp(26px, 4.5vw, 58px); line-height: 1.3; margin: 10px 0 0; letter-spacing: .03em }
+.folio.full .print { position: static; background: var(--base); color: var(--ink); padding: 16px 0 0 }
+.folio.full .running { color: var(--sub) }
+.folio.full h2 { font-size: 23px }
+.folio.linked {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-height: clamp(225px, 35vw, 360px);
+  padding: 5%;
+  background-color: #28485a;
+  background-image: linear-gradient(95deg, #0b1824 10%, #0b1824cb 44%, #0b182400),
+    repeating-linear-gradient(115deg, transparent 0 33px, #b8d5dd45 33px 34px),
+    repeating-linear-gradient(65deg, transparent 0 33px, #b8d5dd45 33px 34px);
+}
+.folio[data-shot="deck"] { background-color: #4a6673 }
+.folio[data-shot="station"] { background-color: #235d57 }
+.folio[data-shot="choco"] { background-color: #794b39 }
+.folio.linked .print { position: static; background: none; padding: 0 }
+.reference { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; color: var(--yellow); font-size: 15px }
+.reference:focus-visible { outline-color: white }
+#ae-feature { margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--line) }
+.ctscopy { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px 32px; margin-top: 22px }
+.ctscopy p, #ae-text { font: 400 clamp(16px, 1.7vw, 18px)/1.8 var(--sans); text-wrap: pretty }
+.ctscopy .tiny { text-align: right }
+.steps { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px }
+.steps a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px }
+.steps button { color: var(--ink); border: 1px solid var(--line) }
+#ae-title { font-size: clamp(22px, 2.6vw, 34px); line-height: 1.35; margin-block: 7px 12px }
+#airbook #ae-text { margin-bottom: 20px; color: var(--sub) }
+.drawings { display: grid; grid-template-columns: 1fr 1fr; gap: 24px }
+.drawing { min-width: 0 }
+.plate { border: 1px solid var(--line) }
+.plate svg { display: block; height: auto }
+.figure { margin: 12px 0 5px; font-weight: 600; font-size: 16px }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--sub) }
+.legend b { font: 700 16px var(--sign); color: var(--ink) }
+.links-heading { margin-top: 30px }
+#ae-links { margin-top: 12px }
+.photo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  text-decoration: none;
+  gap: 3px 16px;
+  border-top: 1px solid var(--line);
+  min-height: 48px;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.photo:hover span:first-child { text-decoration: underline }
+@media (max-width: 820px) {
+  .indexlist { grid-template-columns: repeat(2, 1fr); gap: 12px }
+  .ctscopy { grid-template-columns: 1fr; gap: 9px; margin-top: 15px }
+  .ctscopy .tiny { text-align: left }
+  .close .folios { width: 100%; order: 3; padding-top: 6px; border-top: 1px solid var(--line) }
+  .close .fit { margin-left: auto }
+}
+@media (max-width: 640px) {
+  .drawings { grid-template-columns: 1fr }
+  .indexlist { gap: 9px }
+  .indexlist svg { padding: 4% }
+  .ticket { gap: 8px; font-size: 14px; grid-template-columns: auto 1fr; padding-right: 4px }
+  .ticket b { min-width: 47px; font-size: 19px; padding-inline: 4px; align-self: stretch; display: grid; place-content: center }
+  .ticket i { display: none }
+  .folio { margin-inline: calc(-1 * var(--gap)) }
+  .folio img { aspect-ratio: 4/3 }
+  .folio .print { padding: 25% var(--gap) 6% }
+  .folio.full .print { padding-inline: var(--gap) }
+  .steps { gap: 5px 14px; justify-content: space-between }
+  .steps :is(a, button) { font-size: 13px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #ae-model:not([hidden]), #ae-album:not([hidden]), #ae-tiles:not([hidden]) { animation: enter .34s ease-out }
+  @keyframes enter { from { opacity: .7; transform: translateY(4px) } }
+}

@@ -14,10 +14,10 @@ function diagram(d,info,runway=false,thumb=false,equal=false){
  let sx=x=>round((w/2+(x-cx)*scale)*10)/10,sy=y=>round((h/2-3-(y-cy)*scale)*10)/10
  let xy=([x,y])=>[sx(x),sy(y)]
  const path=l=>'M'+l.map(t=>xy(t).join(',')).join('L')
- let dark=runway,ink=dark?'#fef6e9':'#19374a',minor=dark?'#a4bcc8':'#536b72'
+ let dark=runway,ink=dark?'#fef6e9':'#182d3b',minor=dark?'#a4bcc8':'#536b72'
  let z='<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+info[1]+(runway?'跑道与滑行道示意图':'航站楼轮廓图')+'" style="display:block;font:12px Arial,sans-serif">'
  if(!thumb){
-   z+='<rect width="'+w+'" height="'+h+'" fill="'+(dark?'#122a3b':'#f5f3eb')+'"/>'
+   z+='<rect width="'+w+'" height="'+h+'" fill="'+(dark?'#111f2b':'#f2f5f4')+'"/>'
    let grid=''
    for(let x=w/2;x<w;x+=26)grid+='M'+x+' 0v'+h+'M'+(w-x)+' 0v'+h
    for(let y=h/2;y<h;y+=26)grid+='M0 '+y+'h'+w+'M0 '+(h-y)+'h'+w
@@ -40,7 +40,7 @@ function diagram(d,info,runway=false,thumb=false,equal=false){
  let byID=info[10]
  for(let [i,loops] of lines.entries()){
    let pi=byID.indexOf(i)
-   let color=thumb?'currentColor':runway?'#ffb853':pi>=0?shades[pi]:'#a5b7b6'
+   let color=thumb?'currentColor':runway?'#ffda39':pi>=0?shades[pi]:'#a5b7b6'
    z+='<path d="'+loops.map(l=>path(l)+'Z').join('')+'" fill-rule="evenodd" fill="'+color+'" stroke="'+(runway||thumb?color:ink)+'" stroke-width="'+(thumb?.4:runway?.42:.7)+'"/>'
    if(!runway&&!thumb&&pi>=0){
      let pts=loops[0].map(xy),xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1])
@@ -64,7 +64,7 @@ function diagram(d,info,runway=false,thumb=false,equal=false){
    }
  }
  for(let [x,y,letter] of marks){
-   z+='<circle cx="'+x+'" cy="'+y+'" r="9.25" fill="#ffbb5c" stroke="#f8f6ef" stroke-width="1.5"/><text text-anchor="middle" font-weight="bold" x="'+x+'" y="'+(y+4)+'" fill="#122a3b">'+letter+'</text>'
+   z+='<circle cx="'+x+'" cy="'+y+'" r="9.25" fill="#ffda39" stroke="#f3f5f3" stroke-width="1.5"/><text text-anchor="middle" font-weight="bold" x="'+x+'" y="'+(y+4)+'" fill="#111f2b">'+letter+'</text>'
  }
  if(!thumb){
    let len=[50,100,200,250,500,1000,2000].filter(a=>a*scale<77).pop()||50

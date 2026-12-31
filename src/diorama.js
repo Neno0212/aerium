@@ -164,11 +164,11 @@ function diorama(airport,angle,pitch,W,H,fast=false,night=false){
        let grain=noise*3.8,grid=clipping(1.05-abs(ax-56*unit*round(ax/(56*unit))))+clipping(1.05-abs(ay-56*unit*round(ay/(56*unit))))
        let q=clipping(1.25-((x-W*.5)/W)**2*3-((y-F*.5)/F)**2*3)
        let v=grain-(6.8*grid+1)*q
-       rr=246+v-shade*196;gg=244+v-shade*170;bb=237+v-shade*136
+       rr=243+v-shade*185;gg=245+v-shade*158;bb=243+v-shade*137
        if(k===15){rr-=34;gg-=31;bb-=25}
        if(night){
          let a=28+v*.72+q*9-shade*36
-         rr=a*.50;gg=a+4;bb=a*1.28+14
+         rr=a*.50;gg=a+8;bb=a*1.28+14
          if(k===15){rr=12;gg=24;bb=42}
          if(k===16){rr=207;gg=200;bb=156}
        }
@@ -191,7 +191,7 @@ function diorama(airport,angle,pitch,W,H,fast=false,night=false){
        if(k===4||k===2||k===7){rr=a-14;gg=a+9;bb=a+17}
        if(k===11){rr=255;gg=255;bb=253}
        if(k===12||k===14){rr=64;gg=107;bb=126}
-       if(k===13){rr=237;gg=147;bb=56}
+       if(k===13){rr=255;gg=210;bb=48}
        if(night){
          if(k===4){rr=229+noise*20;gg=168+noise*29;bb=112+noise*24}
          else if(k===11){rr=175;gg=199;bb=216}

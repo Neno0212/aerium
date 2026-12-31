@@ -2,14 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08131f">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="img-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="转动九座机场的航站楼沙盘，在新千岁翻一册旅行笔记，从地球夜景出发去下一站。">
-  <title>AERIUM · 机场建筑图鉴</title>
+  <meta name="description" content="在缓缓自转的夜间地球上点选机场，转动航站楼沙盘，翻阅九座机场的旅行笔记。">
+  <title>AERIUM · 机场博物馆</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles/atlas.css">
   <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/atlas.css">
   <script defer src="data/airfields.js"></script>
   <script defer src="data/earth.js"></script>
   <script defer src="data/catalog.js"></script>
@@ -23,32 +24,85 @@
 <h1 class="sr-only">AERIUM · 九座机场的建筑图鉴</h1>
 <noscript>
   <p>打开浏览器的 JavaScript 功能即可旋转沙盘、浏览图册和地球。下方的楼层笔记和摄影索引可以直接阅读。</p>
-  <style>#airbook { display: none }</style>
+  <style>#airbook[data-view="globe"] { height: auto; overflow: visible } #airbook .mast, #airbook .atlas { display: none } #airbook[data-view="globe"] :is(.journal, .references, footer) { display: block }</style>
 </noscript>
-<div id="airbook">
-<div class="top">
- <div class="brand row"><svg class="logo" viewBox="0 0 38 25" aria-hidden="true"><path fill="currentColor" d="M0 5c7 .1 11 3 16 4.5C21 11 24 5 38 2c-8 4-12 14-20 14C12 16 9 10 0 5Z"/><path fill="currentColor" d="M6 13c6 2 10 9 21 3-7 8-14 5-21-3Z"/></svg>AERIUM</div>
- <div class="row"><button id="ae-world" aria-controls="ae-globe">地球</button><button id="ae-index" aria-controls="ae-tiles">机场目录</button></div>
-</div>
-<div id="ae-model">
- <div class="stage">
- <canvas width="1120" height="630" id="ae-c" aria-label="拖动可旋转建筑沙盘，下方有方向按钮"></canvas>
- <div class="micro num" id="ae-count"></div>
- <div class="mode"><button id="ae-day" aria-pressed="true">日光</button><button id="ae-night" aria-pressed="false">夜航</button></div>
- </div>
- <div class="bar">
- <div class="name"><div class="code" id="ae-code"></div><div><div class="city" id="ae-city" aria-live="polite"></div><div class="tiny" id="ae-sub"></div></div></div>
- <div class="row ctrl"><div class="row spin"><button type="button" id="ae-l" aria-label="向左转动沙盘">↶</button><button type="button" id="ae-r" aria-label="向右转动沙盘">↷</button></div><button id="ae-open" aria-controls="ae-album" class="primary">打开图册　↗</button></div>
- </div>
- <div class="memo"><span>旅行笔记</span><span id="ae-memory"></span></div>
-</div>
+<div id="airbook" data-view="globe">
+<header class="mast" id="ae-mast">
+  <button type="button" class="brand" id="ae-brand" aria-label="AERIUM 机场博物馆，回到地球">
+    <svg class="icon icon-brand" aria-hidden="true" width="42" height="42" viewBox="0 0 32 32" fill="none" ><rect width="32" height="32" rx="3" fill="#ffda39"/><path d="M8.1 21.5l2.6-2.8L7 10.1l1.7-1.7 6.7 5.3 6.2-6.1c1.4-1.3 3.2-1.5 3.9-.8.7.7.4 2.5-.9 3.9l-6.1 6.2 5.2 6.7-1.7 1.7-8.6-3.7-2.8 2.5.4 3.3-1.3 1.2-2.1-4.2-4.2-2.1 1.2-1.3z" fill="#111a22"/></svg>
+    <span>AERIUM</span><span class="museum">机场博物馆</span>
+  </button>
+  <nav class="mast-nav" aria-label="博物馆导览">
+    <div id="ae-clock" class="utc"><svg class="icon icon-watch" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg> UTC <time id="ae-utc"></time></div>
+    <button id="ae-world" class="return-map" aria-controls="ae-globe" hidden><svg class="icon icon-world" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.5" ry="9.25"/><path d="M3 12h18"/></svg><span>返回地球</span></button>
+    <button id="ae-index" class="directory" aria-controls="ae-tiles" aria-expanded="false">
+      <svg class="icon icon-list" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg><span id="ae-menu-text">机场目录</span><b>09</b>
+    </button>
+  </nav>
+</header>
+
+<section class="atlas" id="ae-globe" aria-label="从地球选择机场">
+  <div class="planet">
+    <canvas id="ae-surface" aria-hidden="true" hidden></canvas>
+    <canvas id="ae-earth" width="960" height="540" aria-label="夜间地球。左右拖动旋转，点选机场进入沙盘，也可用机场目录选择。"></canvas>
+    <canvas id="ae-traces" aria-hidden="true"></canvas>
+    <div class="marks" id="ae-pins" role="group" aria-label="可见机场及当地时间"></div>
+  </div>
+  <div class="atlas-foot" id="ae-foot">
+    <div class="atlasbar">
+      <div class="regions" role="group" aria-label="定位地区">
+        <button id="ae-asia" aria-pressed="true">东亚<span lang="en">East Asia</span></button>
+        <button id="ae-eu" aria-pressed="false">欧洲<span lang="en">Europe</span></button>
+        <button id="ae-us" aria-pressed="false">北美<span lang="en">North America</span></button>
+      </div>
+      <p class="instruction"><svg class="icon icon-drag" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/></svg>拖动地球，点选机场进入沙盘</p>
+      <button id="ae-roll" class="motion" aria-controls="ae-earth">
+        <svg class="icon icon-pause" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg><svg class="icon icon-play" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M6 3l14 9-14 9Z" fill="currentColor" stroke="none"/></svg><span id="ae-roll-text">暂停自转</span>
+      </button>
+    </div>
+    <div class="attribution">
+      <span>机场当地时间　·　连线为示意</span>
+      <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="ae-model" aria-label="机场建筑沙盘" hidden>
+  <div class="stage">
+    <div class="stage-head">
+      <span class="micro" id="ae-count"></span>
+      <div class="mode" role="group" aria-label="沙盘光照">
+        <button id="ae-day" aria-pressed="true"><svg class="icon icon-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg>日光</button>
+        <button id="ae-night" aria-pressed="false"><svg class="icon icon-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M20.5 14.1A9 9 0 0 1 10 3a9.1 9.1 0 1 0 10.5 11.1z"/></svg>夜航</button>
+      </div>
+    </div>
+    <canvas width="1120" height="630" id="ae-c" aria-label="拖动可旋转建筑沙盘"></canvas>
+    <div class="spin">
+      <button id="ae-l" aria-label="向左转动沙盘"><svg class="icon icon-turn" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M3 4v6h6M3.3 9.2A9 9 0 1 1 4 16"/></svg></button>
+      <button id="ae-r" aria-label="向右转动沙盘"><svg class="icon icon-turn" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M3 4v6h6M3.3 9.2A9 9 0 1 1 4 16"/></svg></button>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="name">
+      <div class="code" id="ae-code"></div>
+      <div>
+        <h2 id="ae-city" tabindex="-1"></h2>
+        <div id="ae-sub"></div>
+      </div>
+    </div>
+    <div class="local"><span>当地时间</span><time id="ae-local"></time></div>
+    <button id="ae-open" aria-controls="ae-album"><span id="ae-open-text">打开图册</span><svg class="icon icon-arrow" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </div>
+  <div class="memo"><span><svg class="icon icon-book" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M8 3v18m4-13h5m-5 4h3"/></svg>旅行笔记</span><p id="ae-memory"></p></div>
+</section>
+
 <div class="body" id="ae-album" hidden>
  <div class="close"><span class="micro" id="ae-fig"></span><div class="folios" id="ae-folios" role="group" aria-label="翻阅新千岁摄影图册" hidden>
- <button id="ae-earlier" aria-label="图册上一页">←</button>
+ <button id="ae-earlier" aria-label="图册上一页"><svg class="icon icon-back" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
  <code id="ae-which"></code>
- <button id="ae-later" aria-label="图册下一页">→</button>
+ <button id="ae-later" aria-label="图册下一页"><svg class="icon icon-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
  <button class="fit" id="ae-fit" aria-pressed="false">看全图</button>
-</div><button id="ae-back">← 回到沙盘</button></div>
+</div><button id="ae-back"><svg class="icon icon-back" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg>回到沙盘</button></div>
  <section id="ae-feature" aria-label="新千岁机场摄影图册" hidden>
  <div id="ae-folio" class="folio">
   <img id="ae-wing" decoding="async" hidden alt="透过机窗，机翼从雪地前斜伸出去，远处是深色的树林和蓝天。">
@@ -65,32 +119,40 @@
   <a href="https://yenting95015.github.io/2026/01/19/2026-%E5%8C%97%E6%B5%B7%E9%81%93/#Day1-1-11" target="_blank" rel="noreferrer noopener" aria-label="在 Xavier 的游记看雪未来展区">4F　Snow Miku ↗</a>
  </nav>
 </section>
-<h2 id="ae-title"></h2><p id="ae-text"></p>
+<h2 id="ae-title" tabindex="-1"></h2><p id="ae-text"></p>
  <div class="drawings">
   <div class="drawing"><div class="plate" id="ae-map"></div><div class="figure">01　航站楼平面</div><div class="legend" id="ae-list"></div></div>
-  <div class="drawing"><div class="plate" id="ae-run"></div><div class="figure">02　跑道与滑行道</div><div class="legend">白色为跑道，蓝灰色为滑行道，金色为楼群。</div></div>
+  <div class="drawing"><div class="plate" id="ae-run"></div><div class="figure">02　跑道与滑行道</div><div class="legend">白色为跑道，蓝灰色为滑行道，黄色为楼群。</div></div>
  </div>
- <div class="figure" style="margin-top:18px">03　延伸阅读 · Wikimedia Commons</div>
+ <div class="figure links-heading">03　延伸阅读 · Wikimedia Commons</div>
  <p class="tiny">以下照片仅提供链接。署名和许可为目录记录，转载前请核对原页。</p>
  <div id="ae-links"></div>
 </div>
-<div class="atlas" id="ae-globe" hidden>
- <div class="planet"><canvas id="ae-earth" width="960" height="540" aria-label="地球夜景，可横向拖动或选择下方地区"></canvas><div class="marks" id="ae-pins"><svg class="pinsvg" id="ae-leaders" aria-hidden="true"></svg></div></div>
- <div class="atlasbar">
- <div class="row" style="gap:0"><button id="ae-asia">东亚</button><button id="ae-eu">欧洲</button><button id="ae-us">北美</button></div>
- <div class="row map-tools">
-  <button id="ae-roll">暂停自转</button>
-  <button id="ae-wide" aria-controls="ae-globe" aria-pressed="false">铺满窗口</button>
-  <button id="ae-exit-map">回到沙盘</button>
- </div>
- </div>
-</div>
-<div id="ae-tiles" class="body" hidden><div class="close"><span class="micro">AIRPORT INDEX　/　09</span><button id="ae-close">← 回到沙盘</button></div><div class="row"><label style="display:flex;gap:7px;align-items:center;min-height:40px"><input id="ae-equal" type="checkbox" style="accent-color:var(--gold);width:16px;height:16px">同一比例</label><span class="tiny" id="ae-units"></span></div><div class="indexlist" id="ae-catalog"></div></div>
-<div class="bottom"><select aria-label="选择机场" id="ae-select"></select><div class="row nav"><button id="ae-prev" aria-label="上一座机场">←</button><span class="micro" id="ae-pos" aria-live="polite"></span><button id="ae-next" aria-label="下一座机场">→</button></div></div>
-<div class="sources" id="ae-source"></div>
-</div>
+<section id="ae-tiles" class="body" aria-labelledby="ae-dir-title" hidden>
+  <div class="index-heading">
+    <div>
+      <span class="kicker" lang="en">Airport index</span>
+      <h2 id="ae-dir-title" tabindex="-1">机场目录</h2>
+    </div>
+    <button id="ae-close"><svg class="icon icon-back" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg><span id="ae-close-text">返回地球</span></button>
+  </div>
+  <div class="scale">
+    <label><input id="ae-equal" type="checkbox">同一比例</label>
+    <span id="ae-units"></span>
+  </div>
+  <div class="indexlist" id="ae-catalog"></div>
+</section>
 
-<section class="journal" aria-labelledby="walk-title">
+<nav class="bottom" id="ae-browse" aria-label="切换机场" hidden>
+  <select aria-label="选择机场" id="ae-select"></select>
+  <div class="nav">
+    <button id="ae-prev" aria-label="上一座机场"><svg class="icon icon-back" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+    <span class="micro" id="ae-pos" aria-live="polite"></span>
+    <button id="ae-next" aria-label="下一座机场"><svg class="icon icon-arrow" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </div>
+</nav>
+<div class="sources" id="ae-source" hidden></div>
+<section class="journal" id="ae-journal" aria-labelledby="walk-title">
   <p class="kicker">CTS　/　NEW CHITOSE AIRPORT</p>
   <h2 id="walk-title">在新千岁多逛一会儿</h2>
   <article class="stop">
@@ -116,7 +178,7 @@
   <p class="note">1F、2F 和 4F 的实景照仅链接至作者原作，尚未查到明确的转载许可。雪未来展区内的插画、雕像和留言画作也有各自的权利人。</p>
 </section>
 
-<section class="references" aria-label="摄影、地图与数据来源">
+<section class="references" id="ae-references" aria-label="摄影、地图与数据来源">
   <details>
     <summary>新千岁 · 摄影与许可</summary>
     <p><strong>01　机翼下的雪</strong>　© 2022–2026 Yang Zhang，摄于新千岁，见《再游日本》中的<a href="https://github.com/AIboy996/AIboy996.GitHub.io/blob/203f9938cd83669ea2e87dbadb3711e27e5ac836/docs/Blog/2025/travel_to_japan2.md#L449-L454" target="_blank" rel="noopener noreferrer">「落地札幌新千岁机场」</a>。按<a href="https://github.com/AIboy996/AIboy996.GitHub.io/blob/203f9938cd83669ea2e87dbadb3711e27e5ac836/LICENSE" target="_blank" rel="noopener noreferrer">作者网站的许可</a> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> 使用，仅限非商业用途，改编后分享须沿用同一许可。作者提供了 <a href="https://github.com/AIboy996/AIboy996.GitHub.io/blob/203f9938cd83669ea2e87dbadb3711e27e5ac836/docs/Blog/2025/assets/2025-03-03-21-52-08.png.webp" target="_blank" rel="noopener noreferrer">WebP 版本</a>，未见单张照片另列许可。</p>
@@ -145,9 +207,11 @@
     <p>建筑轮廓、机位及跑道数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a>，按 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a> 使用。图鉴中的整理数据沿用同一许可。<a href="https://github.com/waterlly/waterlly.github.io/blob/d50f7c180df86756901c22e19f7e9346c8a3fc46/maps/airport-facilities/manifest.json" target="_blank" rel="noopener noreferrer">航站楼数据清单</a> · <a href="https://github.com/malte9799/orbis/blob/c1b1aa7c08110704e569920dbf1feee4d493af41/docs/DATENQUELLEN.md" target="_blank" rel="noopener noreferrer">机场地面数据说明</a></p>
     <p>每座机场选取主要客运楼群，将经纬度按当地纬度换算为米，简化边线并绘制沙盘。楼高、屋面、灯光和飞机位置为艺术示意，部分廊桥按机位方向补画。跑道图依据地图快照，可能含建设中的设施或缺失部分标记，不用于导航。</p>
     <p>地球采用 Natural Earth 公有领域数据中的<a href="https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_land.geojson" target="_blank" rel="noopener noreferrer">陆地轮廓</a>和<a href="https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_populated_places_simple.geojson" target="_blank" rel="noopener noreferrer">城市点</a>。灯光根据城市位置绘制，不能用来判断实时亮度。</p>
+    <p>导视使用 Barlow Semi Condensed 字体。© 2017 The Barlow Project Authors，遵循 <a href="assets/fonts/OFL.txt">SIL Open Font License 1.1</a>。</p>
   </details>
 </section>
-<footer><span class="nameplate">AERIUM</span><a href="#top">回到顶部 ↑</a></footer>
+<footer id="ae-footer"><span class="nameplate">AERIUM</span><a href="#top" id="ae-top">回到顶部 ↑</a></footer>
+</div>
 </main>
 </body>
 </html>

@@ -54,6 +54,15 @@
 
 **SHA　上海虹桥**　[虹桥机场](https://commons.wikimedia.org/wiki/File:Shanghai_Hongqiao_International_Airport.jpg)
 
+## 导视字体
+
+Barlow Semi Condensed © 2017 The Barlow Project Authors，字体设计 Jeremy Tribby。项目沿用 [SIL Open Font License 1.1](assets/fonts/OFL.txt)，包含以下两份未经修改的原始 WOFF2 文件。
+
+- [SemiBold 600](https://github.com/jpt/barlow/blob/dc2940e2e04ef4ec96c07e23e0f02aefbddd343b/fonts/woff2/BarlowSemiCondensed-SemiBold.woff2)
+- [Bold 700](https://github.com/jpt/barlow/blob/dc2940e2e04ef4ec96c07e23e0f02aefbddd343b/fonts/woff2/BarlowSemiCondensed-Bold.woff2)
+
+[字体项目与版权声明](https://github.com/jpt/barlow/blob/dc2940e2e04ef4ec96c07e23e0f02aefbddd343b/OFL.txt)。中文使用设备已有的系统字体，仓库不分发中文字体文件。
+
 ## 图形与数据出处
 
 建筑轮廓、机位及跑道数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 使用。图鉴中的整理数据沿用同一许可。[航站楼数据清单](https://github.com/waterlly/waterlly.github.io/blob/d50f7c180df86756901c22e19f7e9346c8a3fc46/maps/airport-facilities/manifest.json) · [机场地面数据说明](https://github.com/malte9799/orbis/blob/c1b1aa7c08110704e569920dbf1feee4d493af41/docs/DATENQUELLEN.md)
@@ -76,6 +85,6 @@
 | PVG · 上海浦东 | [ZSPD](https://github.com/waterlly/waterlly.github.io/blob/d50f7c180df86756901c22e19f7e9346c8a3fc46/maps/airport-facilities/ZSPD.json) | [ZSPD](https://github.com/malte9799/orbis/blob/c1b1aa7c08110704e569920dbf1feee4d493af41/public/data/airports/ZSPD.json) |
 | SHA · 上海虹桥 | [ZSSS](https://github.com/waterlly/waterlly.github.io/blob/d50f7c180df86756901c22e19f7e9346c8a3fc46/maps/airport-facilities/ZSSS.json) | [ZSSS](https://github.com/malte9799/orbis/blob/c1b1aa7c08110704e569920dbf1feee4d493af41/public/data/airports/ZSSS.json) |
 
-[地球数据](data/earth.js) 来自 [Natural Earth 公有领域数据](https://www.naturalearthdata.com/about/terms-of-use/)。地球自转速度和城市灯光为展示效果。
+[地球数据](data/earth.js) 来自 [Natural Earth 公有领域数据](https://www.naturalearthdata.com/about/terms-of-use/)。横屏与竖屏的初始地图（[横屏](docs/earth.png) · [竖屏](assets/earth-portrait.png)）均由本项目绘制。地球自转速度和城市灯光为展示效果。弧线根据馆藏机场的坐标绘制，不代表实际开行的航班。
 
 上述许可分别适用于所列作品和数据。引用链接不代表获得转载授权。代码、原创文字和其他作品未统一授予开源许可。
